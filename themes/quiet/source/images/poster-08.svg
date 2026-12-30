@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 440" width="320" height="440">
+<defs>
+  <linearGradient id="bg8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#09142e"/><stop offset="0.55" stop-color="#050a18"/><stop offset="1" stop-color="#93c5fd" stop-opacity="0.34"/></linearGradient>
+  <radialGradient id="glow8"><stop offset="0" stop-color="#fde68a" stop-opacity="0.85"/><stop offset="0.45" stop-color="#93c5fd" stop-opacity="0.30"/><stop offset="1" stop-color="#93c5fd" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fade8" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02050e" stop-opacity="0.05"/><stop offset="0.6" stop-color="#02050e" stop-opacity="0.25"/><stop offset="1" stop-color="#02050e" stop-opacity="0.92"/></linearGradient>
+</defs>
+<rect width="320" height="440" fill="url(#bg8)"/>
+<circle cx="33" cy="28" r="0.6" fill="#ffffff" opacity="0.20"/><circle cx="100" cy="69" r="1.6" fill="#ffffff" opacity="0.31"/><circle cx="167" cy="110" r="0.6" fill="#ffffff" opacity="0.42"/><circle cx="234" cy="151" r="1.6" fill="#ffffff" opacity="0.53"/><circle cx="301" cy="192" r="0.6" fill="#ffffff" opacity="0.64"/><circle cx="68" cy="233" r="1.6" fill="#ffffff" opacity="0.20"/><circle cx="135" cy="24" r="0.6" fill="#ffffff" opacity="0.31"/><circle cx="202" cy="65" r="1.6" fill="#ffffff" opacity="0.42"/><circle cx="269" cy="106" r="0.6" fill="#ffffff" opacity="0.53"/><circle cx="36" cy="147" r="1.6" fill="#ffffff" opacity="0.64"/><circle cx="103" cy="188" r="0.6" fill="#ffffff" opacity="0.20"/><circle cx="170" cy="229" r="1.6" fill="#ffffff" opacity="0.31"/><circle cx="237" cy="20" r="0.6" fill="#ffffff" opacity="0.42"/><circle cx="304" cy="61" r="1.6" fill="#ffffff" opacity="0.53"/><circle cx="71" cy="102" r="0.6" fill="#ffffff" opacity="0.64"/><circle cx="138" cy="143" r="1.6" fill="#ffffff" opacity="0.20"/><circle cx="205" cy="184" r="0.6" fill="#ffffff" opacity="0.31"/><circle cx="272" cy="225" r="1.6" fill="#ffffff" opacity="0.42"/><circle cx="39" cy="16" r="0.6" fill="#ffffff" opacity="0.53"/><circle cx="106" cy="57" r="1.6" fill="#ffffff" opacity="0.64"/><circle cx="173" cy="98" r="0.6" fill="#ffffff" opacity="0.20"/><circle cx="240" cy="139" r="1.6" fill="#ffffff" opacity="0.31"/><circle cx="307" cy="180" r="0.6" fill="#ffffff" opacity="0.42"/><circle cx="74" cy="221" r="1.6" fill="#ffffff" opacity="0.53"/><circle cx="141" cy="262" r="0.6" fill="#ffffff" opacity="0.64"/><circle cx="208" cy="53" r="1.6" fill="#ffffff" opacity="0.20"/><circle cx="275" cy="94" r="0.6" fill="#ffffff" opacity="0.31"/><circle cx="42" cy="135" r="1.6" fill="#ffffff" opacity="0.42"/>
+<circle cx="160" cy="150" r="62" fill="#93c5fd" opacity=".38"/>
+        <circle cx="178" cy="140" r="56" fill="#09142e"/>
+        <g stroke="#fde68a" stroke-width="1" opacity=".45"><path d="M60 300 L260 300"/><path d="M60 320 L260 320"/><path d="M60 340 L260 340"/></g>
+<rect width="320" height="440" fill="url(#fade8)"/>
+<text x="22" y="374" fill="#e8f4ff" font-family="sans-serif" font-size="19" font-weight="700" letter-spacing="1">月亮与电台</text>
+<text x="22" y="398" fill="#9fb0c8" font-family="sans-serif" font-size="10" letter-spacing="2">MOON & RADIO</text>
+<text x="22" y="424" fill="#93c5fd" font-family="monospace" font-size="11" letter-spacing="2">2024 · FILM LOG</text>
+<rect x="0.5" y="0.5" width="319" height="439" fill="none" stroke="#bae6fd" stroke-opacity="0.22"/>
+</svg>

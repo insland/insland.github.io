@@ -1,0 +1,382 @@
+---
+layout: layout
+---
+<%
+  /* Node-network label positions mirrored from hero-3d.js nodeCenter() */
+  var nodePos = [];
+  for (var k = 0; k < 7; k++) {
+    var nx = -1.85 + k * (3.70 / 6);
+    var ny = Math.sin(nx * 1.35) * 0.58;
+    nodePos.push({
+      x: 50 + (1.60 + nx) / 8.7276 * 100,
+      y: 52 - ny / 4.9706 * 100 + (k % 2 === 0 ? -7.5 : 7.5)
+    });
+  }
+  var nodeWords = ['所见', '所闻', '所想', '记录', '随笔', '阅读', '光影'];
+  /* Galaxy tunnel: 9 photo cards on sequential overlapping Z-depth windows,
+     each flying from the far dark vortex out past the lens. */
+  var tunnelCards = [];
+  for (var c = 0; c < 9; c++) {
+    var s = Math.max(0, c * 0.105 - 0.06);
+    tunnelCards.push({
+      x: 0, y: 0, z: -2400,
+      ry: (c % 2 ? 1 : -1) * 16,
+      rz: Math.sin(c * 1.05) * 8,
+      appearStart: s,
+      appearEnd: Math.min(1, s + 0.38),
+      n: c + 1
+    });
+  }
+  /* 3D spherical poster wall placeholders for the Film & TV chapter */
+  var filmPosters = [
+    { n: 1, title: '星际回响', year: '2026', en: 'Echoes of Orbit', note: '在失重的轨道上，听见地球最后一次心跳。', noteEn: 'A last heartbeat from Earth, heard in orbit.' },
+    { n: 2, title: '夜行列车', year: '2026', en: 'Night Train', note: '车窗外的灯连成一条缓慢的银河。', noteEn: 'Station lights stretch into a slow galaxy.' },
+    { n: 3, title: '海边的慢镜头', year: '2025', en: 'Slow Sea', note: '把一整个夏天，放慢到一帧潮水。', noteEn: 'A whole summer slowed to one frame of tide.' },
+    { n: 4, title: '城市的呼吸', year: '2025', en: 'City Breath', note: '玻璃幕墙之间，藏着一座城市的节律。', noteEn: 'A city breathing between glass facades.' },
+    { n: 5, title: '最后一场雪', year: '2025', en: 'Last Snow', note: '落下来的时候很轻，记住却用了很久。', noteEn: 'It fell softly, yet took years to forget.' },
+    { n: 6, title: '无声的夏天', year: '2024', en: 'Silent Summer', note: '蝉鸣停在午后，画面替我们说了余下的话。', noteEn: 'Cicadas pause at noon; the frame says the rest.' },
+    { n: 7, title: '旧胶片手记', year: '2024', en: 'Celluloid Notes', note: '颗粒与划痕，都是时间亲手留下的注脚。', noteEn: 'Grain and scratches, handwritten by time.' },
+    { n: 8, title: '月亮与电台', year: '2024', en: 'Moon & Radio', note: '半夜的频率里，有人替月亮点了一首歌。', noteEn: 'On the midnight frequency, someone sings for the moon.' },
+    { n: 9, title: '远方的灯', year: '2026', en: 'Distant Light', note: '只要还看得见一点光，路就还没有走完。', noteEn: 'While one light remains, the road is unfinished.' }
+  ];
+%>
+<main class="chapters" id="chapters">
+  <!-- 0 · Hero — copy left, spherical nebula right -->
+  <section class="chapter chapter--hero" id="chapter-0" data-chapter="0" aria-labelledby="title-0">
+    <div class="chapter-inner">
+      <p class="chapter-eyebrow" data-i18n="ch0.eyebrow"><%= config.title %> · <%= config.subtitle %></p>
+      <h1 id="title-0" class="chapter-title chapter-title--hero">
+        <span class="title-line" data-i18n="ch0.line1">记录所见</span>
+        <span class="title-line title-line--accent" data-i18n="ch0.line2">留住所想</span>
+      </h1>
+      <p class="chapter-subtitle" data-i18n="ch0.sub"><%= config.description || '把路过的、捡到的、想到的，安静地留在这里。' %></p>
+      <div class="chapter-actions">
+        <a class="btn btn-primary" href="#chapter-8" data-i18n="ch0.btn1">开始阅读 →</a>
+        <a class="btn btn-secondary" href="#chapter-1" data-i18n="ch0.btn2">看看这里写什么</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint" id="hero-scroll-hint" aria-hidden="true">
+      <span class="scroll-mouse"><span class="scroll-mouse-wheel"></span></span>
+      <span data-i18n="ui.scroll">向下滚动</span>
+    </div>
+  </section>
+
+  <!-- 1 · 建站初衷 — copy left, elliptical orbital rings right -->
+  <section class="chapter" id="chapter-1" data-chapter="1" aria-labelledby="title-1">
+    <div class="chapter-inner">
+      <p class="chapter-eyebrow" data-i18n="ch1.eyebrow">01 · 建站初衷</p>
+      <h2 id="title-1" class="chapter-title">
+        <span class="title-line" data-i18n="ch1.line1">我为什么</span>
+        <span class="title-line title-line--accent" data-i18n="ch1.line2">建这个博客</span>
+      </h2>
+      <p class="chapter-subtitle" data-i18n="ch1.sub">不是为了被谁看见，只是想给散落的念头一个落脚处。\n等很多年以后回头翻，还能认出当时那个自己。</p>
+      <div class="chapter-tag-row">
+        <span class="chapter-tag" data-i18n="tag.begin">开始</span>
+        <span class="chapter-tag" data-i18n="tag.origin">初衷</span>
+        <span class="chapter-tag" data-i18n="tag.page">一页纸</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · 一句话开始 — centered capsule, strictly reference "说出你想要的" -->
+  <section class="chapter chapter--center" id="chapter-2" data-chapter="2" aria-labelledby="title-2">
+    <div class="chapter-inner chapter-inner--center">
+      <p class="chapter-eyebrow" data-i18n="ch2.eyebrow">02 · 一句话开始</p>
+      <h2 id="title-2" class="chapter-title">
+        <span class="title-line" data-i18n="ch2.line1">从这里，</span>
+        <span class="title-line title-line--accent" data-i18n="ch2.line2">写下一句话</span>
+      </h2>
+      <p class="chapter-subtitle" data-i18n="ch2.sub">不必想好整篇，一个念头、一束光、半句没说完的话，都够开始。</p>
+    </div>
+    <div class="prompt-capsule">
+      <button class="prompt-chip" id="prompt-chip" type="button" aria-label="选择分类栏目 / Choose category">
+        <span data-i18n="ui.promptChip">✦ 选分类栏目</span>
+        <span class="prompt-chip-cat" id="prompt-chip-cat">所见</span>
+      </button>
+      <span class="prompt-text" id="prompt-text" data-i18n="ui.promptText">帮我记下今天看到的一片海</span>
+      <span class="prompt-node" aria-hidden="true">↗</span>
+    </div>
+  </section>
+
+  <!-- 3 · 思绪链 — 7 glowing nodes in an S-curve network -->
+  <section class="chapter chapter--network" id="chapter-3" data-chapter="3" aria-labelledby="title-3">
+    <div class="chapter-inner">
+      <p class="chapter-eyebrow" data-i18n="ch3.eyebrow">03 · 思绪链</p>
+      <h2 id="title-3" class="chapter-title">
+        <span class="title-line" data-i18n="ch3.line1">一个念头，</span>
+        <span class="title-line title-line--accent" data-i18n="ch3.line2">连成一整条路</span>
+      </h2>
+      <p class="chapter-subtitle" data-i18n="ch3.sub">所见、所闻、所想，沿着一条弯弯曲曲的线慢慢连起来。\n每个节点都是当时停下来看了一眼的地方。</p>
+    </div>
+  </section>
+
+  <!-- 4 · 光影 / 片段 — sticky 390vh full-screen galaxy tunnel -->
+  <section class="chapter chapter--tunnel" id="chapter-4" data-chapter="4" aria-labelledby="title-4">
+    <div class="tunnel-sticky">
+      <div class="tunnel-stage" id="tunnel-stage" aria-hidden="true">
+        <span class="tunnel-dust"></span>
+        <span class="tunnel-dust tunnel-dust--near"></span>
+        <div class="tunnel-cards" id="tunnel-cards">
+        <% tunnelCards.forEach(function (card) { %>
+          <div class="tunnel-card" data-x="<%= card.x.toFixed(1) %>" data-y="<%= card.y.toFixed(1) %>" data-z="<%= card.z.toFixed(1) %>" data-ry="<%= card.ry.toFixed(1) %>" data-rz="<%= card.rz.toFixed(1) %>" data-appear-start="<%= card.appearStart.toFixed(3) %>" data-appear-end="<%= card.appearEnd.toFixed(3) %>">
+            <img src="<%- url_for('images/memory-' + (card.n < 10 ? '0' + card.n : card.n) + '.svg') %>" alt="">
+            <span class="tunnel-card-mask"></span>
+            <span class="tunnel-card-caption"><span data-i18n="ui.memory">回忆片段</span> · <%= card.n < 10 ? '0' + card.n : card.n %></span>
+          </div>
+        <% }) %>
+        </div>
+      </div>
+      <div class="chapter-inner tunnel-copy">
+        <p class="chapter-eyebrow" data-i18n="ch4.eyebrow">04 · 光影</p>
+        <h2 id="title-4" class="chapter-title chapter-title--compact">
+          <span class="title-line" data-i18n="ch4.line1">穿过片段，</span>
+          <span class="title-line title-line--accent" data-i18n="ch4.line2">回到那一刻</span>
+        </h2>
+        <p class="chapter-subtitle" data-i18n="ch4.sub">一张照片就是一段可以走进去的纵深。\n往下滚，像被时间轻轻吸进去。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · 音乐 — ring spectrum / vinyl orbit -->
+  <section class="chapter chapter--music" id="chapter-5" data-chapter="5" aria-labelledby="title-5">
+    <div class="chapter-inner">
+      <p class="chapter-eyebrow" data-i18n="ch5.eyebrow">05 · 音乐 / MUSIC</p>
+      <h2 id="title-5" class="chapter-title">
+        <span class="title-line" data-i18n="ch5.line1">写字的时候，</span>
+        <span class="title-line title-line--accent" data-i18n="ch5.line2">总有一段声音</span>
+      </h2>
+      <p class="chapter-subtitle" data-i18n="ch5.sub">不挑风格，只挑能让人安静下来的频率。\n像夜里的唱片，转着转着，句子就自己来了。</p>
+      <div class="music-bar" aria-label="音乐占位 / Music placeholder">
+        <span class="music-bar-art"></span>
+        <span class="music-bar-meta">
+          <span class="music-bar-title" data-i18n="ui.track">深夜漫游 · Night Drift</span>
+          <span class="music-bar-sub" data-i18n="ui.artist">正在听的一张唱片 · Now playing</span>
+        </span>
+        <span class="music-bar-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="music-bar-time">00:00 / 03:48</span>
+      </div>
+    </div>
+    <div class="music-stage" id="music-stage" aria-label="唱片机 / Record player">
+      <div class="turntable" id="turntable">
+        <span class="tt-plinth"></span>
+        <span class="tt-platter" id="tt-platter">
+          <span class="tt-vinyl">
+            <span class="tt-label" id="tt-label"><i class="tt-spindle"></i><span id="tt-label-text">NIGHT DRIFT</span></span>
+          </span>
+        </span>
+        <span class="tt-arm" id="tt-arm"><i class="tt-arm-base"></i><i class="tt-arm-tube"></i><i class="tt-arm-head"></i></span>
+        <span class="tt-notes" aria-hidden="true"><i>♪</i><i>♫</i><i>♪</i><i>♩</i><i>♫</i></span>
+        <span class="tt-drop-hint" data-i18n="ui.dropHint">拖入唱片</span>
+      </div>
+      <div class="record-rack" id="record-rack" aria-label="唱片架 / Record rack">
+        <button class="record-sleeve is-picked" type="button" data-record="0" aria-label="深夜漫游">
+          <span class="sleeve-art" style="--s1:#38bdf8;--s2:#1d4ed8;--s3:#f5d08a"></span>
+          <span class="sleeve-title" data-i18n="rec.0">深夜漫游</span>
+        </button>
+        <button class="record-sleeve" type="button" data-record="1" aria-label="雨夜电台">
+          <span class="sleeve-art" style="--s1:#a5f3ff;--s2:#2563eb;--s3:#fff3d6"></span>
+          <span class="sleeve-title" data-i18n="rec.1">雨夜电台</span>
+        </button>
+        <button class="record-sleeve" type="button" data-record="2" aria-label="慢速星轨">
+          <span class="sleeve-art" style="--s1:#f5d08a;--s2:#b45309;--s3:#a5f3ff"></span>
+          <span class="sleeve-title" data-i18n="rec.2">慢速星轨</span>
+        </button>
+        <button class="record-sleeve" type="button" data-record="3" aria-label="午后留白">
+          <span class="sleeve-art" style="--s1:#7dd3fc;--s2:#1e3a8a;--s3:#fde68a"></span>
+          <span class="sleeve-title" data-i18n="rec.3">午后留白</span>
+        </button>
+      </div>
+      <span class="vinyl-fly" id="vinyl-fly" aria-hidden="true"></span>
+      <div class="music-hint" data-i18n="ui.musicHint">左右滑动选片 · 拖拽/点击唱片放入唱盘</div>
+    </div>
+  </section>
+
+  <!-- 6 · 所闻 — centered copy over cyan-to-gold wave -->
+  <section class="chapter chapter--center chapter--wave" id="chapter-6" data-chapter="6" aria-labelledby="title-6">
+    <div class="chapter-inner chapter-inner--center">
+      <p class="chapter-eyebrow" data-i18n="ch6.eyebrow">06 · 所闻</p>
+      <h2 id="title-6" class="chapter-title">
+        <span class="title-line" data-i18n="ch6.line1">耳朵留下的</span>
+        <span class="title-line title-line--accent" data-i18n="ch6.line2">一点证据</span>
+      </h2>
+      <p class="chapter-subtitle" data-i18n="ch6.sub">一段对话、一场雨的声音、某句听完就再也忘不掉的话。\n声音比影像更容易消失，所以更值得记一笔。</p>
+      <div class="chapter-tag-row chapter-tag-row--center">
+        <span class="chapter-tag" data-i18n="tag.dialogue">对话</span>
+        <span class="chapter-tag" data-i18n="tag.voice">声音</span>
+        <span class="chapter-tag" data-i18n="tag.fragment">片段</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · 影视记录 — left copy & interactive year list, right 3D poster wall -->
+  <section class="chapter chapter--film" id="chapter-7" data-chapter="7" aria-labelledby="title-7">
+    <div class="chapter-inner">
+      <p class="chapter-eyebrow" data-i18n="ch7.eyebrow">07 · 影视记录</p>
+      <h2 id="title-7" class="chapter-title">
+        <span class="title-line" data-i18n="ch7.line1">看过的光，</span>
+        <span class="title-line title-line--accent" data-i18n="ch7.line2">留在另一面墙上</span>
+      </h2>
+      <p class="chapter-subtitle" data-i18n="ch7.sub">灯暗下来之后，有些画面会跟着回家。\n按年份翻开这些片段，像把散落的胶片重新卷好。</p>
+      <div class="film-filters" id="film-filters" role="group" aria-label="观影年份 / Watch years">
+        <button class="film-year is-active" type="button" data-year="all" data-i18n="ui.yearAll">全部年份</button>
+        <button class="film-year" type="button" data-year="2026">2026</button>
+        <button class="film-year" type="button" data-year="2025">2025</button>
+        <button class="film-year" type="button" data-year="2024">2024</button>
+      </div>
+      <div class="film-count" id="film-count" data-i18n="ui.filmCount">共 9 部 · 点击年份筛选</div>
+      <div class="chapter-actions">
+        <a class="btn btn-primary" href="#chapter-8" data-i18n="ch7.btn1">翻翻文章 →</a>
+        <a class="btn btn-secondary" href="<%- url_for('/archives/') %>" data-i18n="ch7.btn2">查看归档</a>
+      </div>
+    </div>
+    <div class="film-stage" id="film-stage" aria-label="3D 影视海报 Coverflow">
+      <span class="film-stage-glow"></span>
+      <div class="film-orbit" id="film-orbit">
+        <% filmPosters.forEach(function (p) { %>
+          <div class="film-poster" data-year="<%= p.year %>" data-index="<%= p.n %>"
+               data-title-en="<%= p.en %>" data-note="<%= p.note %>" data-note-en="<%= p.noteEn %>" role="button" tabindex="0">
+            <img src="<%- url_for('images/poster-' + (p.n < 10 ? '0' + p.n : p.n) + '.svg') %>" alt="<%= p.title %>">
+            <span class="film-poster-meta"><span class="film-poster-no"><%= p.n < 10 ? '0' + p.n : p.n %></span><span class="film-poster-title" data-i18n-poster="<%= p.title %>"><%= p.title %></span></span>
+            <span class="film-poster-detail">
+              <span class="film-poster-year"><%= p.year %></span>
+              <span class="film-poster-note" data-i18n-note="<%= p.note %>"><%= p.note %></span>
+            </span>
+          </div>
+        <% }) %>
+      </div>
+      <div class="film-hint" id="film-hint" data-i18n="ui.filmHint">左右拖动 / 横向滚轮切换作品</div>
+    </div>
+  </section>
+
+  <!-- 8 · 归档 — real Hexo post data in dark glass cards -->
+  <section class="chapter chapter--posts" id="chapter-8" data-chapter="8" aria-labelledby="title-8">
+    <div class="chapter-inner chapter-inner--wide">
+      <p class="chapter-eyebrow" data-i18n="ch8.eyebrow">08 · 归档</p>
+      <h2 id="title-8" class="chapter-title chapter-title--compact">
+        <span class="title-line" data-i18n="ch8.line1">按时间</span>
+        <span class="title-line title-line--accent" data-i18n="ch8.line2">慢慢收拢</span>
+      </h2>
+      <div class="section-head">
+        <span class="section-title" data-i18n="ui.recent">最近文章</span>
+        <span class="section-count" data-i18n-count="postsCount" data-count="<%= page.posts.length %>"><%= page.posts.length %> 篇</span>
+      </div>
+      <ul class="post-list">
+        <% page.posts.each(function(post) { %>
+          <li class="post-card">
+            <a class="post-card-link" href="<%- url_for(post.path) %>">
+              <span class="post-card-body">
+                <span class="post-card-title"><%= post.title %></span>
+                <time class="post-card-date" datetime="<%= date_xml(post.date) %>"><%= date(post.date, config.date_format) %></time>
+              </span>
+              <span class="post-card-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+      <div class="chapter-actions">
+        <a class="btn btn-secondary" href="<%- url_for('/archives/') %>" data-i18n="ch8.btn">全部归档 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · 阅读 — centered copy over a spiral galaxy -->
+  <section class="chapter chapter--center chapter--galaxy" id="chapter-9" data-chapter="9" aria-labelledby="title-9">
+    <div class="chapter-inner chapter-inner--center">
+      <p class="chapter-eyebrow" data-i18n="ch9.eyebrow">09 · 阅读</p>
+      <h2 id="title-9" class="chapter-title">
+        <span class="title-line" data-i18n="ch9.line1">书与影的</span>
+        <span class="title-line title-line--accent" data-i18n="ch9.line2">漫长回响</span>
+      </h2>
+      <p class="chapter-subtitle" data-i18n="ch9.sub">合上书、灯暗下来之后，仍留在脑子里不肯走的那部分。\n把读过的和看过的摞在一起，算是另一条来路。</p>
+      <div class="book-hint" data-i18n="ui.bookHint">← 左右拖动 / 横向滚轮翻页 →</div>
+    </div>
+  </section>
+
+  <!-- 10 · 关于 / 联系 — particle-typed Past · Present · Future finale -->
+  <section class="chapter chapter--center chapter--closing" id="chapter-10" data-chapter="10" aria-labelledby="title-10">
+    <div class="chapter-inner chapter-inner--center">
+      <p class="chapter-eyebrow" data-i18n="ch10.eyebrow">10 · 关于 / 联系</p>
+      <div class="closing-text-slot" aria-hidden="true">
+        <span class="closing-fallback">PAST · PRESENT · FUTURE</span>
+      </div>
+      <h2 id="title-10" class="closing-zh" data-i18n="ch10.line1">过去 · 现在 · 未来</h2>
+      <p class="closing-quote" data-i18n="ch10.line2">借鉴过去，活在当下，准备未来。</p>
+      <p class="chapter-subtitle closing-sub" data-i18n="ch10.sub">如果某一段文字刚好替你说出了什么，那这页纸就没有白写。\n慢一点走，下次再会。</p>
+      <div class="chapter-actions chapter-actions--closing">
+        <a class="btn btn-primary" href="#chapter-0" data-i18n="ch10.btn1">回到开头 ↑</a>
+        <a class="btn btn-secondary" href="<%- url_for('/archives/') %>" data-i18n="ch10.btn2">看看归档</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 7 capsule labels beside the S-curve node network -->
+<div class="node-labels" id="node-labels" aria-hidden="true">
+  <% nodePos.forEach(function (p, i) { %>
+    <span class="node-label" style="left:<%= p.x.toFixed(2) %>%;top:<%= p.y.toFixed(2) %>%" data-node="<%= i %>">
+      <span class="node-label-num">0<%= i + 1 %></span>
+      <span class="node-label-text" data-i18n-node="<%= nodeWords[i] %>"><%= nodeWords[i] %></span>
+    </span>
+  <% }) %>
+</div>
+
+<%
+  /* Real Hexo taxonomy feeds the first-two-chapter clickable capsule groups */
+  var tagNames = [];
+  site.tags.forEach(function (tag) {
+    if (tag && tag.name && tagNames.indexOf(tag.name) === -1) tagNames.push(tag.name);
+  });
+  site.categories.forEach(function (cat) {
+    if (cat && cat.name && tagNames.indexOf(cat.name) === -1) tagNames.push(cat.name);
+  });
+  var heroTags = ['所见', '所闻', '所想', '记录', '随笔', '阅读', '光影', '音乐', '2026'];
+  tagNames.forEach(function (n) {
+    if (heroTags.indexOf(n) === -1 && heroTags.length < 10) heroTags.push(n);
+  });
+  /* Strictly disjoint from heroTags: every keyword appears exactly once */
+  var originTags = ['起点', '初衷', '一页纸', '念头', '落笔', '此刻', '留白', '以后'];
+  /* Each capsule jumps smoothly to the matching chapter / right-nav item */
+  var TAG_TARGET = {
+    '所见': 2, '所闻': 6, '所想': 3, '记录': 7, '随笔': 8, '阅读': 9,
+    '光影': 4, '音乐': 5, '2026': 8,
+    '起点': 1, '初衷': 1, '一页纸': 8, '念头': 3, '落笔': 2, '此刻': 0,
+    '留白': 6, '以后': 10
+  };
+  /* Hover reveal: reference zeekeai chips expand a short category suffix */
+  var TAG_EXT = {
+    '所见': '一句话开始', '所闻': '声波星尘', '所想': '思绪链', '记录': '影视记录',
+    '随笔': '归档索引', '阅读': '粒子书', '光影': '穿越星空', '音乐': '唱机共振', '2026': '年度归档',
+    '起点': '初衷', '初衷': '一页纸', '一页纸': '记录所想', '念头': '思绪链',
+    '落笔': '所见', '此刻': '首页', '留白': '所闻', '以后': '关于'
+  };
+  var chapterTags = [heroTags, originTags];
+%>
+<div class="galaxy-tags" id="galaxy-tags" aria-hidden="false">
+  <% chapterTags.forEach(function (list, ci) { %>
+    <div class="chapter-tags" data-chapter-tags="<%= ci %>" style="opacity:<%= ci === 0 ? 1 : 0 %>">
+      <% list.forEach(function (name, k) { %>
+        <a class="galaxy-tag" href="#chapter-<%= TAG_TARGET[name] || 8 %>" data-tag-index="<%= k %>" data-tag-target="<%= TAG_TARGET[name] || 8 %>">
+          <span class="galaxy-tag-dot"></span><span class="galaxy-tag-text" data-i18n-tag="<%= name %>"><%= name %></span><em class="galaxy-tag-ext" aria-hidden="true">· <%= TAG_EXT[name] || '探索' %></em><span class="galaxy-tag-mark" aria-hidden="true"><%= k + 1 < 10 ? '0' + (k + 1) : (k + 1) %></span>
+        </a>
+      <% }) %>
+    </div>
+  <% }) %>
+</div>
+
+<nav class="chapter-nav" aria-label="章节导航">
+  <a class="chapter-nav-item is-active" href="#chapter-0" data-target="0" aria-current="true"><span class="chapter-nav-label" data-i18n="cn.0">首页</span><span class="chapter-nav-dot" aria-hidden="true"></span></a>
+  <a class="chapter-nav-item" href="#chapter-1" data-target="1"><span class="chapter-nav-label" data-i18n="cn.1">初衷</span><span class="chapter-nav-dot" aria-hidden="true"></span></a>
+  <a class="chapter-nav-item" href="#chapter-2" data-target="2"><span class="chapter-nav-label" data-i18n="cn.2">所见</span><span class="chapter-nav-dot" aria-hidden="true"></span></a>
+  <a class="chapter-nav-item" href="#chapter-3" data-target="3"><span class="chapter-nav-label" data-i18n="cn.3">思绪链</span><span class="chapter-nav-dot" aria-hidden="true"></span></a>
+  <a class="chapter-nav-item" href="#chapter-4" data-target="4"><span class="chapter-nav-label" data-i18n="cn.4">光影</span><span class="chapter-nav-dot" aria-hidden="true"></span></a>
+  <a class="chapter-nav-item" href="#chapter-5" data-target="5"><span class="chapter-nav-label" data-i18n="cn.5">音乐</span><span class="chapter-nav-dot" aria-hidden="true"></span></a>
+  <a class="chapter-nav-item" href="#chapter-6" data-target="6"><span class="chapter-nav-label" data-i18n="cn.6">所闻</span><span class="chapter-nav-dot" aria-hidden="true"></span></a>
+  <a class="chapter-nav-item" href="#chapter-7" data-target="7"><span class="chapter-nav-label" data-i18n="cn.7">影视记录</span><span class="chapter-nav-dot" aria-hidden="true"></span></a>
+  <a class="chapter-nav-item" href="#chapter-8" data-target="8"><span class="chapter-nav-label" data-i18n="cn.8">归档</span><span class="chapter-nav-dot" aria-hidden="true"></span></a>
+  <a class="chapter-nav-item" href="#chapter-9" data-target="9"><span class="chapter-nav-label" data-i18n="cn.9">阅读</span><span class="chapter-nav-dot" aria-hidden="true"></span></a>
+  <a class="chapter-nav-item" href="#chapter-10" data-target="10"><span class="chapter-nav-label" data-i18n="cn.10">关于</span><span class="chapter-nav-dot" aria-hidden="true"></span></a>
+</nav>
+
+<a class="skip-end" href="#chapter-10" data-i18n="ui.skipEnd">跳至结尾 ↓</a>
+
+<script type="module" src="<%- url_for('js/hero-3d.js') %>"></script>

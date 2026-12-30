@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= page.title ? page.title + ' | ' + config.title : config.title %></title>
+  <meta name="description" content="<%= page.description || config.description %>">
+  <meta name="theme-color" content="#03050c">
+  <link rel="icon" type="image/svg+xml" href="<%- url_for('favicon.svg') %>">
+  <link rel="alternate icon" type="image/x-icon" href="<%- url_for('favicon.ico') %>">
+  <link rel="stylesheet" href="<%- url_for('css/style.css') %>">
+</head>
+<body>
+  <canvas class="star-canvas" id="star-canvas" aria-hidden="true"></canvas>
+  <canvas class="tunnel-galaxy" id="tunnel-galaxy" aria-hidden="true"></canvas>
+  <canvas class="meteor-canvas" id="meteor-canvas" aria-hidden="true"></canvas>
+  <canvas class="space-canvas" id="space-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="<%- url_for('/') %>">
+        <img class="brand-logo" src="<%- url_for('images/logo.svg') %>" width="34" height="34" alt="是非共振 Logo">
+        <span class="brand-name"><%= config.title %></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="/#chapter-0" data-i18n="nav.home">首页</a>
+        <a href="/#chapter-1" data-i18n="nav.origin">初衷</a>
+        <a href="/#chapter-2" data-i18n="nav.sight">所见</a>
+        <a href="/#chapter-3" data-i18n="nav.chain">思绪链</a>
+        <a href="/#chapter-4" data-i18n="nav.light">光影</a>
+        <a href="/#chapter-5" data-i18n="nav.music">音乐</a>
+        <a href="/#chapter-7" data-i18n="nav.film">影视记录</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="nav-text-link" href="/#chapter-8" data-i18n="nav.archive">归档</a>
+        <a class="btn btn-primary btn-nav" href="/#chapter-8" data-i18n="nav.cta">开始阅读 →</a>
+        <button class="lang-toggle" id="lang-toggle" type="button" aria-label="切换语言 / Switch language">
+          <span class="lang-option is-active" data-lang-opt="zh">中</span>
+          <span class="lang-slash" aria-hidden="true">/</span>
+          <span class="lang-option" data-lang-opt="en">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <%- body %>
+
+  <div class="appearance-dock" id="appearance-dock" aria-label="外观、光调与自转控制">
+    <div class="dock-panel" id="dock-panel" role="dialog" aria-label="光调与色温">
+      <div class="dock-panel-head">
+        <span class="dock-panel-title">光调 · APPEARANCE</span>
+        <button class="dock-reset" id="dock-reset" type="button">重置</button>
+      </div>
+      <div class="dock-row">
+        <div class="dock-row-label"><span>粒子亮度</span><span class="dock-row-val" id="val-light">100%</span></div>
+        <input class="dock-range" id="range-light" type="range" min="0.60" max="1.50" step="0.02" value="1.00" aria-label="粒子亮度">
+      </div>
+      <div class="dock-row">
+        <div class="dock-row-label"><span>色温 · 冷 ↔ 暖</span><span class="dock-row-val" id="val-warmth">0</span></div>
+        <input class="dock-range" id="range-warmth" type="range" min="-1" max="1" step="0.05" value="0" aria-label="色温">
+      </div>
+      <div class="dock-row">
+        <div class="dock-row-label"><span>泛光光晕</span><span class="dock-row-val" id="val-bloom">100%</span></div>
+        <input class="dock-range" id="range-bloom" type="range" min="0.30" max="1.60" step="0.05" value="1.00" aria-label="泛光光晕">
+      </div>
+      <div class="dock-row">
+        <div class="dock-row-label"><span>3D 粒子密度</span><span class="dock-row-val" id="val-density">100%</span></div>
+        <input class="dock-range" id="range-density" type="range" min="0.40" max="1.40" step="0.05" value="1.00" aria-label="3D 粒子密度">
+      </div>
+    </div>
+    <div class="dock-panel spin-panel" id="spin-panel" role="dialog" aria-label="粒子自转速度">
+      <div class="dock-panel-head">
+        <span class="dock-panel-title">自转 · SPIN</span>
+        <button class="dock-reset" id="spin-reset" type="button">重置</button>
+      </div>
+      <div class="dock-row">
+        <div class="dock-row-label"><span>首页 / 银河盘转速</span><span class="dock-row-val" id="val-spin">1.0×</span></div>
+        <input class="dock-range" id="range-spin" type="range" min="0" max="2" step="0.1" value="1" aria-label="自转速度">
+      </div>
+      <div class="spin-presets">
+        <button class="spin-preset" data-spin="0" type="button">静止</button>
+        <button class="spin-preset" data-spin="0.5" type="button">舒缓</button>
+        <button class="spin-preset is-active" data-spin="1" type="button">标准</button>
+        <button class="spin-preset" data-spin="1.6" type="button">灵动</button>
+      </div>
+    </div>
+    <div class="dock-pill">
+      <button class="dock-btn" id="theme-toggle" type="button" title="切换主题 / Switch theme" aria-label="切换主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none" opacity="0.65"/></svg>
+        <span class="dock-theme-name" id="theme-name">深空银河</span>
+      </button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-btn" id="tone-toggle" type="button" title="光调与色温" aria-label="光调与色温">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 2.8v2.2M12 19v2.2M4.5 4.5l1.6 1.6M17.9 17.9l1.6 1.6M2.8 12H5M19 12h2.2M4.5 19.5l1.6-1.6M17.9 6.1l1.6-1.6"/></svg>
+      </button>
+      <span class="dock-sep" aria-hidden="true"></span>
+      <button class="dock-btn dock-spin-btn" id="spin-toggle" type="button" title="自转速度 / Spin speed" aria-label="自转速度">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5V9h-4.5"/></svg>
+        <span class="spin-val" id="spin-pill-val">1.0×</span>
+      </button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© <%= date(new Date(), 'YYYY') %> <%= config.title %></span>
+      <span data-i18n="footer.tagline"><%= config.subtitle %></span>
+    </div>
+  </footer>
+
+  <script src="<%- url_for('js/main.js') %>"></script>
+</body>
+</html>

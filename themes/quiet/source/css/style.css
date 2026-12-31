@@ -223,25 +223,120 @@ img {
   font-weight: 750;
   letter-spacing: 0.04em;
   flex: none;
+  perspective: 260px;
 }
 
 .brand:hover {
   color: var(--text);
 }
 
-.brand-logo {
+.brand-emblem {
+  position: relative;
   display: block;
   width: 34px;
   height: 34px;
   flex: none;
-  filter: drop-shadow(0 0 9px rgba(200, 218, 240, 0.20));
-  transition: filter var(--duration-base) var(--ease),
-              transform var(--duration-base) var(--ease);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.brand-logo {
+  display: block;
+  width: 34px;
+  height: 34px;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px rgba(200, 218, 240, 0.22))
+          drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
+  transition: filter 0.4s var(--ease);
 }
 
 .brand:hover .brand-logo {
-  filter: drop-shadow(0 0 13px rgba(220, 232, 248, 0.38));
-  transform: rotate(-6deg);
+  filter: drop-shadow(0 0 14px rgba(220, 234, 255, 0.46))
+          drop-shadow(0 2px 6px rgba(0, 0, 0, 0.60));
+}
+
+.brand-logo .lg-sweep {
+  opacity: 0;
+  transform-origin: 32px 32px;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.brand:hover .brand-logo .lg-sweep {
+  opacity: 1;
+  animation: lgSweep 3.4s linear infinite;
+}
+
+.brand-logo .lg-mark {
+  transform-origin: 32px 32px;
+  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1), filter 0.45s ease;
+}
+
+.brand:hover .brand-logo .lg-mark {
+  transform: translateY(-0.4px) scale(1.025);
+  filter: brightness(1.15);
+}
+
+.brand-logo .lg-pulse-ring {
+  opacity: 0;
+  transform-origin: 32px 32px;
+  pointer-events: none;
+}
+
+.brand-emblem.is-pulsing .lg-pulse-ring {
+  animation: lgPulse 1s cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
+}
+
+.brand-emblem.is-pulsing .lg-mark {
+  animation: lgMarkFlash 0.8s ease-out;
+}
+
+.brand-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.brand-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.4px;
+  height: 2.4px;
+  margin: -1.2px 0 0 -1.2px;
+  border-radius: 50%;
+  background: #f0f6ff;
+  box-shadow: 0 0 7px 1px rgba(206, 226, 255, 0.9);
+  animation: lgSpark 1s cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes lgSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes lgPulse {
+  0% { opacity: 0.95; transform: scale(0.78); }
+  100% { opacity: 0; transform: scale(2.0); }
+}
+
+@keyframes lgMarkFlash {
+  0% { filter: brightness(1.55); }
+  100% { filter: brightness(1); }
+}
+
+@keyframes lgSpark {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  18% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--dx, 24px), var(--dy, 0px)) scale(0.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-emblem,
+  .brand-logo .lg-mark { transition: none; }
+  .brand:hover .brand-logo .lg-sweep { animation: none; }
 }
 
 .brand-name {

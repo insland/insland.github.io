@@ -1219,6 +1219,65 @@
     apply();
   }
   initSpin();
+  initBrandLogo();
+
+  function initBrandLogo() {
+    var brand = document.querySelector('.brand');
+    var emblem = brand && brand.querySelector('.brand-emblem');
+    var svg = emblem && emblem.querySelector('.brand-logo');
+    if (!brand || !emblem || !svg) return;
+    var spec = svg.querySelector('#lgSpec');
+    var sparks = emblem.querySelector('.brand-sparks');
+    var clamp = function (v) { return Math.max(-1, Math.min(1, v)); };
+
+    if (!reducedMotion) {
+      brand.addEventListener('pointermove', function (e) {
+        var r = emblem.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var nx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2);
+        var ny = clamp(((e.clientY - r.top) / r.height - 0.5) * 2);
+        emblem.style.setProperty('--ty', (nx * 9).toFixed(2) + 'deg');
+        emblem.style.setProperty('--tx', (-ny * 9).toFixed(2) + 'deg');
+        if (spec) {
+          spec.setAttribute('cx', (32 + nx * 15).toFixed(1));
+          spec.setAttribute('cy', (32 + ny * 15).toFixed(1));
+        }
+      });
+      brand.addEventListener('pointerleave', function () {
+        emblem.style.setProperty('--tx', '0deg');
+        emblem.style.setProperty('--ty', '0deg');
+        if (spec) { spec.setAttribute('cx', '32'); spec.setAttribute('cy', '32'); }
+      });
+    }
+
+    brand.addEventListener('click', function (e) {
+      if (reducedMotion) return;
+      var onHome = location.pathname === '/' || location.pathname === '/index.html';
+      if (onHome) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      emblem.classList.remove('is-pulsing');
+      void emblem.offsetWidth;
+      emblem.classList.add('is-pulsing');
+      if (!sparks) return;
+      for (var i = 0; i < 12; i++) {
+        var s = document.createElement('span');
+        var a = (i / 12) * Math.PI * 2 + Math.random() * 0.35;
+        var d = 24 + Math.random() * 20;
+        s.className = 'brand-spark';
+        s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(a) * d).toFixed(1) + 'px');
+        s.style.animationDelay = (Math.random() * 0.08).toFixed(2) + 's';
+        sparks.appendChild(s);
+        (function (el) {
+          setTimeout(function () {
+            if (el.parentNode) el.parentNode.removeChild(el);
+          }, 1150);
+        })(s);
+      }
+    });
+  }
 
   if (reducedMotion) frame();
   else requestAnimationFrame(frame);

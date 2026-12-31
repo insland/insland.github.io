@@ -237,8 +237,14 @@ img {
   height: 34px;
   flex: none;
   transform-style: preserve-3d;
-  transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
-  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1);
+  transform: translate3d(var(--fx, 0px), calc(var(--fy, 0px) + var(--float, 0px)), 0)
+             rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) scale(var(--sc, 1));
+  transition: transform 0.55s cubic-bezier(0.18, 0.9, 0.24, 1.25);
+}
+
+.brand:hover .brand-emblem {
+  --float: -4px;
+  --sc: 1.07;
 }
 
 .brand-logo {
@@ -246,14 +252,34 @@ img {
   width: 34px;
   height: 34px;
   overflow: visible;
-  filter: drop-shadow(0 0 8px rgba(200, 218, 240, 0.22))
-          drop-shadow(0 2px 5px rgba(0, 0, 0, 0.55));
-  transition: filter 0.4s var(--ease);
+  filter: drop-shadow(0 0 7px rgba(125, 211, 252, 0.30))
+          drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+  transition: filter 0.45s var(--ease);
 }
 
 .brand:hover .brand-logo {
-  filter: drop-shadow(0 0 14px rgba(220, 234, 255, 0.46))
-          drop-shadow(0 2px 6px rgba(0, 0, 0, 0.60));
+  filter: drop-shadow(0 0 12px rgba(125, 211, 252, 0.62))
+          drop-shadow(0 7px 12px rgba(0, 0, 0, 0.55));
+}
+
+.brand-logo .lg-aura {
+  transform-origin: 32px 32px;
+  opacity: 0.72;
+  transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.18, 0.9, 0.24, 1.25);
+}
+
+.brand:hover .brand-logo .lg-aura {
+  opacity: 1;
+  transform: scale(1.22);
+}
+
+.brand-logo .lg-ring {
+  transform-origin: 32px 32px;
+  transition: transform 0.55s cubic-bezier(0.18, 0.9, 0.24, 1.25);
+}
+
+.brand:hover .brand-logo .lg-ring {
+  transform: rotate(14deg);
 }
 
 .brand-logo .lg-sweep {
@@ -265,17 +291,17 @@ img {
 
 .brand:hover .brand-logo .lg-sweep {
   opacity: 1;
-  animation: lgSweep 3.4s linear infinite;
+  animation: lgSweep 2.6s linear infinite;
 }
 
 .brand-logo .lg-mark {
   transform-origin: 32px 32px;
-  transition: transform 0.45s cubic-bezier(0.22, 0.8, 0.24, 1), filter 0.45s ease;
+  transition: transform 0.55s cubic-bezier(0.18, 0.9, 0.24, 1.25), filter 0.45s ease;
 }
 
 .brand:hover .brand-logo .lg-mark {
-  transform: translateY(-0.4px) scale(1.025);
-  filter: brightness(1.15);
+  transform: translateY(-1.2px) scale(1.03);
+  filter: brightness(1.10);
 }
 
 .brand-logo .lg-pulse-ring {
@@ -307,8 +333,8 @@ img {
   height: 2.4px;
   margin: -1.2px 0 0 -1.2px;
   border-radius: 50%;
-  background: #f0f6ff;
-  box-shadow: 0 0 7px 1px rgba(206, 226, 255, 0.9);
+  background: #e2f6ff;
+  box-shadow: 0 0 7px 1px rgba(125, 211, 252, 0.9);
   animation: lgSpark 1s cubic-bezier(0.16, 0.8, 0.3, 1) forwards;
 }
 
@@ -335,7 +361,9 @@ img {
 
 @media (prefers-reduced-motion: reduce) {
   .brand-emblem,
-  .brand-logo .lg-mark { transition: none; }
+  .brand-logo .lg-mark,
+  .brand-logo .lg-ring,
+  .brand-logo .lg-aura { transition: none; }
   .brand:hover .brand-logo .lg-sweep { animation: none; }
 }
 

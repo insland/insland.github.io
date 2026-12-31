@@ -1236,14 +1236,18 @@
         if (!r.width || !r.height) return;
         var nx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2);
         var ny = clamp(((e.clientY - r.top) / r.height - 0.5) * 2);
-        emblem.style.setProperty('--ty', (nx * 9).toFixed(2) + 'deg');
-        emblem.style.setProperty('--tx', (-ny * 9).toFixed(2) + 'deg');
+        emblem.style.setProperty('--fx', (nx * 3.2).toFixed(2) + 'px');
+        emblem.style.setProperty('--fy', (ny * 2.4).toFixed(2) + 'px');
+        emblem.style.setProperty('--ty', (nx * 7).toFixed(2) + 'deg');
+        emblem.style.setProperty('--tx', (-ny * 7).toFixed(2) + 'deg');
         if (spec) {
           spec.setAttribute('cx', (32 + nx * 15).toFixed(1));
           spec.setAttribute('cy', (32 + ny * 15).toFixed(1));
         }
       });
       brand.addEventListener('pointerleave', function () {
+        emblem.style.setProperty('--fx', '0px');
+        emblem.style.setProperty('--fy', '0px');
         emblem.style.setProperty('--tx', '0deg');
         emblem.style.setProperty('--ty', '0deg');
         if (spec) { spec.setAttribute('cx', '32'); spec.setAttribute('cy', '32'); }

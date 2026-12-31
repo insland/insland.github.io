@@ -1,110 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="fgPlate" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#1e2a44"/>
-      <stop offset="0.55" stop-color="#101829"/>
-      <stop offset="1" stop-color="#070c18"/>
-    </linearGradient>
-    <!-- Smoked sapphire glass lens -->
-    <radialGradient id="sfLens" cx="38%" cy="26%" r="76%">
-      <stop offset="0" stop-color="#273854" stop-opacity="0.52"/>
-      <stop offset="0.52" stop-color="#121c31" stop-opacity="0.38"/>
-      <stop offset="1" stop-color="#060b16" stop-opacity="0.22"/>
-    </radialGradient>
-    <linearGradient id="sfSheen" x1="16" y1="6" x2="48" y2="24" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.45" stop-color="#e8f1ff" stop-opacity="0.26"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="sfRim" x1="8" y1="5" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.42"/>
-      <stop offset="0.42" stop-color="#c8d9ef" stop-opacity="0.14"/>
-      <stop offset="1" stop-color="#6b829f" stop-opacity="0.10"/>
-    </linearGradient>
-
-    <!-- Brushed platinum ring with specular band -->
-    <linearGradient id="sfRing" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.98"/>
-      <stop offset="0.24" stop-color="#e6eef9" stop-opacity="0.92"/>
-      <stop offset="0.52" stop-color="#a9bdd4" stop-opacity="0.78"/>
-      <stop offset="0.78" stop-color="#788da8" stop-opacity="0.72"/>
-      <stop offset="1" stop-color="#c7d6e8" stop-opacity="0.86"/>
-    </linearGradient>
-    <linearGradient id="sfRingGlint" x1="10" y1="6" x2="34" y2="22" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-
-    <!-- Frosted platinum monogram: multi-stop metallic sheen + bevel edge -->
-    <linearGradient id="sfGlass" x1="12" y1="14" x2="50" y2="49" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.98"/>
-      <stop offset="0.20" stop-color="#e7eff9" stop-opacity="0.92"/>
-      <stop offset="0.46" stop-color="#b9c9dd" stop-opacity="0.84"/>
-      <stop offset="0.68" stop-color="#8fa4be" stop-opacity="0.80"/>
-      <stop offset="0.86" stop-color="#c2d2e5" stop-opacity="0.90"/>
-      <stop offset="1" stop-color="#e4edf8" stop-opacity="0.96"/>
-    </linearGradient>
-    <linearGradient id="sfEdge" x1="14" y1="14" x2="48" y2="49" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
-      <stop offset="0.45" stop-color="#e8eff8" stop-opacity="0.38"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0.14"/>
-    </linearGradient>
-    <linearGradient id="sfStripe" x1="20" y1="14" x2="42" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-      <stop offset="0.46" stop-color="#ffffff" stop-opacity="0.38"/>
-      <stop offset="0.56" stop-color="#ffffff" stop-opacity="0.10"/>
-      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="sfHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#dbe8f8" stop-opacity="0.16"/>
-      <stop offset="0.62" stop-color="#a9c0dc" stop-opacity="0.05"/>
-      <stop offset="1" stop-color="#a9c0dc" stop-opacity="0"/>
+    <!-- Matte ivory paper badge -->
+    <radialGradient id="fgPaper" cx="34%" cy="24%" r="82%">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.62" stop-color="#f7f9fc"/>
+      <stop offset="1" stop-color="#e9eef5"/>
     </radialGradient>
 
-    <filter id="sfSoft" x="-25%" y="-25%" width="150%" height="150%">
-      <feGaussianBlur stdDeviation="2.6"/>
+    <!-- Ink-black with a subtle graphite sheen, not flat pure black -->
+    <linearGradient id="fgInkRing" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2a303b"/>
+      <stop offset="0.35" stop-color="#11151d"/>
+      <stop offset="0.72" stop-color="#0a0d13"/>
+      <stop offset="1" stop-color="#232a35"/>
+    </linearGradient>
+    <linearGradient id="fgInkMark" x1="12" y1="14" x2="50" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2c333f"/>
+      <stop offset="0.42" stop-color="#12161f"/>
+      <stop offset="1" stop-color="#090c12"/>
+    </linearGradient>
+    <linearGradient id="fgBevel" x1="14" y1="14" x2="48" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="fgPress" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="0.55" stdDeviation="0.45" flood-color="#0b0f17" flood-opacity="0.22"/>
     </filter>
-    <filter id="sfDepth" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="1.25" stdDeviation="1.15" flood-color="#030712" flood-opacity="0.72"/>
-    </filter>
-    <filter id="sfFrost" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="7" result="noise"/>
-      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.88  0 0 0 0 0.93  0 0 0 0 1  0 0 0 0.045 0"/>
-    </filter>
-    <clipPath id="sfDiscClip"><circle cx="32" cy="32" r="27.2"/></clipPath>
   </defs>
-  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="url(#fgPlate)" stroke="#9cb0c8" stroke-opacity="0.32" stroke-width="1.2"/>
 
-  <!-- Diffused silver aura + smoked glass lens -->
-  <circle cx="32" cy="32" r="30.5" fill="url(#sfHalo)" filter="url(#sfSoft)"/>
-  <circle cx="32" cy="32" r="27.2" fill="url(#sfLens)" stroke="url(#sfRim)" stroke-width="0.85"/>
-  <g clip-path="url(#sfDiscClip)">
-    <ellipse cx="32" cy="12" rx="25" ry="11" fill="url(#sfSheen)"/>
-    <circle cx="32" cy="32" r="27.2" fill="#ffffff" filter="url(#sfFrost)" opacity="0.48"/>
-  </g>
-  <circle cx="32" cy="32" r="24.8" fill="none" stroke="#e5edf8" stroke-opacity="0.09" stroke-width="0.45"/>
+  <!-- Matte ivory badge with hairline border -->
+  <rect x="0.6" y="0.6" width="62.8" height="62.8" rx="14.5" fill="url(#fgPaper)" stroke="#d5dce6" stroke-width="1.2"/>
+  <circle cx="32" cy="32" r="27.2" fill="none" stroke="#0c1018" stroke-opacity="0.06" stroke-width="0.6"/>
 
-  <!-- Open unclosed ring: exact reference geometry, layered depth + specular arc -->
-  <path d="M 35.4 5.35 A 27.5 27.5 0 1 1 28.6 5.35"
-        fill="none" stroke="#030712" stroke-opacity="0.72" stroke-width="3.3" stroke-linecap="butt"/>
+  <!-- Open unclosed ring: exact reference geometry, ink-black -->
   <path d="M 35.4 4.75 A 27.5 27.5 0 1 1 28.6 4.75"
-        fill="none" stroke="url(#sfRing)" stroke-width="3.1" stroke-linecap="butt"/>
-  <path d="M 5.44 24.88 A 27.5 27.5 0 0 1 30.08 4.57"
-        fill="none" stroke="url(#sfRingGlint)" stroke-width="1.15" stroke-linecap="round"/>
-  <path d="M 12.55 51.45 A 27.5 27.5 0 0 0 49.68 53.07"
-        fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="0.6" stroke-linecap="round"/>
+        fill="none" stroke="url(#fgInkRing)" stroke-width="3.2" stroke-linecap="butt"/>
+  <path d="M 5.44 24.88 A 27.5 27.5 0 0 1 27.22 4.92"
+        fill="none" stroke="#6d7888" stroke-opacity="0.55" stroke-width="0.75" stroke-linecap="round"/>
 
-  <!-- Reference GSW monogram: exact vector geometry, frosted platinum with bevel & glass streak -->
-  <path fill-rule="evenodd" fill="#030712" fill-opacity="0.62" transform="translate(0 0.95)"
-        d="M 41.4 16.7 L 50.5 31.0 L 42.1 47.4 L 39.9 47.4 L 37.8 41.0 L 34.1 47.5 L 21.3 47.4 L 13.3 31.1 L 21.6 17.1 L 21.9 16.7 Z
-           M 29.4 44.5 L 32.6 44.5 L 35.6 39.1 L 38.3 35.0 L 38.8 35.7 L 41.2 42.8 L 41.4 42.8 L 46.1 33.4 L 46.1 33.2 L 39.7 33.2 L 38.8 31.8 L 38.8 31.0 L 39.3 30.4 L 46.5 30.4 L 39.9 19.7 L 32.8 19.7 L 26.8 30.2 L 26.8 30.4 L 36.0 30.4 L 33.9 35.5 Z
-           M 29.5 19.7 L 23.6 19.7 L 16.8 31.6 L 23.3 44.5 L 26.4 44.4 L 32.1 33.3 L 22.5 33.2 L 22.2 32.4 Z"/>
-  <path fill-rule="evenodd" fill="url(#sfGlass)" stroke="url(#sfEdge)" stroke-width="0.42" stroke-linejoin="miter" filter="url(#sfDepth)"
-        d="M 41.4 16.7 L 50.5 31.0 L 42.1 47.4 L 39.9 47.4 L 37.8 41.0 L 34.1 47.5 L 21.3 47.4 L 13.3 31.1 L 21.6 17.1 L 21.9 16.7 Z
-           M 29.4 44.5 L 32.6 44.5 L 35.6 39.1 L 38.3 35.0 L 38.8 35.7 L 41.2 42.8 L 41.4 42.8 L 46.1 33.4 L 46.1 33.2 L 39.7 33.2 L 38.8 31.8 L 38.8 31.0 L 39.3 30.4 L 46.5 30.4 L 39.9 19.7 L 32.8 19.7 L 26.8 30.2 L 26.8 30.4 L 36.0 30.4 L 33.9 35.5 Z
-           M 29.5 19.7 L 23.6 19.7 L 16.8 31.6 L 23.3 44.5 L 26.4 44.4 L 32.1 33.3 L 22.5 33.2 L 22.2 32.4 Z"/>
-  <path fill-rule="evenodd" fill="url(#sfStripe)"
+  <!-- Reference GSW monogram: exact vector geometry, ink-black emboss -->
+  <path fill-rule="evenodd" fill="url(#fgInkMark)" stroke="url(#fgBevel)" stroke-width="0.45" stroke-linejoin="miter" filter="url(#fgPress)"
         d="M 41.4 16.7 L 50.5 31.0 L 42.1 47.4 L 39.9 47.4 L 37.8 41.0 L 34.1 47.5 L 21.3 47.4 L 13.3 31.1 L 21.6 17.1 L 21.9 16.7 Z
            M 29.4 44.5 L 32.6 44.5 L 35.6 39.1 L 38.3 35.0 L 38.8 35.7 L 41.2 42.8 L 41.4 42.8 L 46.1 33.4 L 46.1 33.2 L 39.7 33.2 L 38.8 31.8 L 38.8 31.0 L 39.3 30.4 L 46.5 30.4 L 39.9 19.7 L 32.8 19.7 L 26.8 30.2 L 26.8 30.4 L 36.0 30.4 L 33.9 35.5 Z
            M 29.5 19.7 L 23.6 19.7 L 16.8 31.6 L 23.3 44.5 L 26.4 44.4 L 32.1 33.3 L 22.5 33.2 L 22.2 32.4 Z"/>
